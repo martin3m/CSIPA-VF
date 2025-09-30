@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>CSIPA Dashboard v2.4</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-basemaps/L.Control.Basemaps.css"/>
+  <script src="https://unpkg.com/leaflet-basemaps/L.Control.Basemaps.js"></script>
+</head>
+<body>
+ <!-- Splash Screen -->
+  <div id="splash">
+    <h2>🚀 IMID / Martin</h2>
+    <p>Dashboard de Movilidad CSIPA</p>
+  </div>
+
+  <header class="header">
+    <img src="images/logo.png" alt="Logo CSIPA" class="logo">
+    <h1>Dashboard de Movilidad CSIPA — 2.0.10</h1>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar">
+      <h3>Filtros</h3>
+      <label>Modo de transporte</label>
+      <select id="fltModo" multiple size="7"></select>
+      <label>Alcaldía (contiene)</label>
+      <input id="fltAlc" placeholder="Ej. Benito Juárez" />
+      <label>Costo máx (MXN)</label>
+      <input id="fltCosto" type="number" />
+      <div class="btns">
+        <button id="aplicar">Aplicar</button>
+        <button id="limpiar" class="ghost">Limpiar</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <nav class="tabs">
+        <button class="tab active" data-target="mapView">🗺️ Mapa</button>
+        <button class="tab" data-target="heatView">🔥 Calor</button>
+        <button class="tab" data-target="chartsView">📊 Análisis</button>
+        <button class="tab" data-target="alcView">🏙️ Alcaldías</button>
+      </nav>
+
+      <section id="mapView" class="view active">
+        <div id="map"></div>
+        <div id="diag" class="diag">Cargando datos…</div>
+      </section>
+
+      <section id="heatView" class="view"><div id="mapHeat"></div></section>
+      
+
+      <section id="chartsView" class="view">
+        <div class="kpi" id="kpiGlobal"></div>
+  
+        <!-- 🔽 Nuevo botón para exportar -->
+        <div style="margin:10px;">
+          <button id="btnExport" class="ghost">⬇️ Exportar CSV</button>
+        </div>
+  
+        <div class="grid">
+          <canvas id="pie"></canvas>
+          <canvas id="bars"></canvas>
+          <canvas id="radar"></canvas>
+          <canvas canvas id="scatter"></canvas>
+        </div>
+      </section>
+
+      <section id="alcView" class="view">
+        <div class="alc-content">
+          <h3>Análisis por Alcaldía</h3>
+          <div id="alcTable"></div>
+          <canvas id="alcBarRegistros"></canvas>
+          <canvas id="alcBarCosto"></canvas>
+          <canvas id="alcBarTiempo"></canvas>
+          <canvas id="alcBarEmisiones"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
